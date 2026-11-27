@@ -1,0 +1,91 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [4 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 6 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 5114 >>
+stream
+BT /F2 19 Tf 1 0 0 1 52.00 771.89 Tm (Rana Muhammad Bilal Irfan) Tj ET
+BT /F1 10.6 Tf 1 0 0 1 52.00 757.89 Tm (Junior Full Stack Developer | Web Developer) Tj ET
+BT /F1 8.8 Tf 1 0 0 1 52.00 744.69 Tm (Karachi, Pakistan | +92 310 1336982 | userranabilal.786@gmail.com) Tj ET
+BT /F1 8.8 Tf 1 0 0 1 52.00 731.49 Tm (linkedin.com/in/rana-bilal-irfan-75887a446 | github.com/userranabilal21 | x.com/brm_developers) Tj ET
+BT /F2 8.6 Tf 1 0 0 1 52.00 707.49 Tm (PROFESSIONAL SUMMARY) Tj ET
+0.6 w 0.72 G 52 707.49 m 543.28 707.49 l S
+BT /F1 9.6 Tf 1 0 0 1 52.00 691.29 Tm (Junior full-stack developer and FSc Pre-Engineering student based in Karachi, building responsive web) Tj ET
+BT /F1 9.6 Tf 1 0 0 1 52.00 678.09 Tm (applications with React, Next.js and TypeScript on the frontend and Node.js, Express, MongoDB and PostgreSQL) Tj ET
+BT /F1 9.6 Tf 1 0 0 1 52.00 664.89 Tm (on the server. Completed full-stack development training at Saylani Mass IT and built FinScope, a personal finance) Tj ET
+BT /F1 9.6 Tf 1 0 0 1 52.00 651.69 Tm (and market intelligence platform, alongside a print-ready tax cover slip generator and this interactive 3D portfolio.) Tj ET
+BT /F1 9.6 Tf 1 0 0 1 52.00 638.49 Tm (Currently looking for internships and junior developer opportunities where I can keep learning in a real codebase.) Tj ET
+BT /F2 8.6 Tf 1 0 0 1 52.00 618.49 Tm (TECHNICAL SKILLS) Tj ET
+0.6 w 0.72 G 52 618.49 m 543.28 618.49 l S
+BT /F1 9.6 Tf 1 0 0 1 52.00 602.29 Tm (Frontend: HTML5, CSS3, JavaScript, TypeScript, React.js, Next.js, Tailwind CSS) Tj ET
+BT /F1 9.6 Tf 1 0 0 1 52.00 589.09 Tm (Backend: Node.js, Express.js, Java, REST APIs) Tj ET
+BT /F1 9.6 Tf 1 0 0 1 52.00 575.89 Tm (Database: MongoDB, PostgreSQL) Tj ET
+BT /F1 9.6 Tf 1 0 0 1 52.00 562.69 Tm (Design & Creative: Three.js, React Three Fiber, React Three Drei, GSAP, Framer Motion, Figma) Tj ET
+BT /F1 9.6 Tf 1 0 0 1 52.00 549.49 Tm (Tools: Git, GitHub, VS Code, Postman) Tj ET
+BT /F2 8.6 Tf 1 0 0 1 52.00 529.49 Tm (PROJECTS) Tj ET
+0.6 w 0.72 G 52 529.49 m 543.28 529.49 l S
+BT /F2 10.2 Tf 1 0 0 1 52.00 513.29 Tm (FinScope - Completed) Tj ET
+BT /F1 9.6 Tf 1 0 0 1 52.00 500.09 Tm (A personal finance and market intelligence platform: financial dashboards, market information, analytics, interactive) Tj ET
+BT /F1 9.6 Tf 1 0 0 1 52.00 486.89 Tm (charts and paper trading in one workspace.) Tj ET
+BT /F1 8.9 Tf 1 0 0 1 52.00 473.69 Tm (Technologies: React, TypeScript, Express.js, PostgreSQL) Tj ET
+BT /F2 10.2 Tf 1 0 0 1 52.00 457.49 Tm (ConnectNova - In development) Tj ET
+BT /F1 9.6 Tf 1 0 0 1 52.00 444.29 Tm (A web and Android-oriented digital platform concept: a modern, responsive frontend experience with room for) Tj ET
+BT /F1 9.6 Tf 1 0 0 1 52.00 431.09 Tm (business features as the product takes shape.) Tj ET
+BT /F2 10.2 Tf 1 0 0 1 52.00 414.89 Tm (Tax Cover Slip Generator - Completed) Tj ET
+BT /F1 9.6 Tf 1 0 0 1 52.00 401.69 Tm (A printable A4 tax cover slip generator built with HTML, CSS and JavaScript - client details in, print-ready) Tj ET
+BT /F1 9.6 Tf 1 0 0 1 52.00 388.49 Tm (documents out.) Tj ET
+BT /F1 8.9 Tf 1 0 0 1 52.00 375.29 Tm (Technologies: HTML, CSS, JavaScript) Tj ET
+BT /F2 10.2 Tf 1 0 0 1 52.00 359.09 Tm (3D Developer Portfolio - In development) Tj ET
+BT /F1 9.6 Tf 1 0 0 1 52.00 345.89 Tm (An immersive interactive portfolio built with Next.js, Three.js, React Three Fiber and TypeScript - real-time WebGL) Tj ET
+BT /F1 9.6 Tf 1 0 0 1 52.00 332.69 Tm (around an editorial layout.) Tj ET
+BT /F1 8.9 Tf 1 0 0 1 52.00 319.49 Tm (Technologies: Next.js, TypeScript, Three.js, React Three Fiber, Tailwind CSS, GSAP, Framer Motion) Tj ET
+BT /F2 8.6 Tf 1 0 0 1 52.00 296.49 Tm (EDUCATION) Tj ET
+0.6 w 0.72 G 52 296.49 m 543.28 296.49 l S
+BT /F2 10 Tf 1 0 0 1 52.00 280.29 Tm (FSc Pre-Engineering - First Year) Tj ET
+BT /F1 8.6 Tf 1 0 0 1 486.87 280.29 Tm (2026 - Present) Tj ET
+BT /F1 9.4 Tf 1 0 0 1 52.00 267.09 Tm (Sindh Board, Pakistan - Currently studying.) Tj ET
+BT /F2 10 Tf 1 0 0 1 52.00 251.89 Tm (Matriculation \(SSC\)) Tj ET
+BT /F1 8.6 Tf 1 0 0 1 501.70 251.89 Tm (Completed) Tj ET
+BT /F1 9.4 Tf 1 0 0 1 52.00 238.69 Tm (Sindh Board, Pakistan - Result: 83%.) Tj ET
+BT /F2 8.6 Tf 1 0 0 1 52.00 216.69 Tm (TRAINING) Tj ET
+0.6 w 0.72 G 52 216.69 m 543.28 216.69 l S
+BT /F2 10 Tf 1 0 0 1 52.00 200.49 Tm (Full Stack Development) Tj ET
+BT /F1 8.6 Tf 1 0 0 1 524.15 200.49 Tm (2025) Tj ET
+BT /F1 9.4 Tf 1 0 0 1 52.00 187.29 Tm (Saylani Mass IT Training - Completed. Certificate pending.) Tj ET
+BT /F2 8.6 Tf 1 0 0 1 52.00 165.29 Tm (EXPERIENCE) Tj ET
+0.6 w 0.72 G 52 165.29 m 543.28 165.29 l S
+BT /F2 9.8 Tf 1 0 0 1 52.00 149.09 Tm (Student Developer - Personal Projects \(Self-directed, Ongoing\)) Tj ET
+BT /F1 9.4 Tf 1 0 0 1 52.00 135.89 Tm (Designing and building personal web applications end to end: interface, API, data model and deployment. No formal) Tj ET
+BT /F1 9.4 Tf 1 0 0 1 52.00 122.69 Tm (employment is claimed.) Tj ET
+BT /F2 8.6 Tf 1 0 0 1 52.00 102.69 Tm (LANGUAGES) Tj ET
+0.6 w 0.72 G 52 102.69 m 543.28 102.69 l S
+BT /F1 9.4 Tf 1 0 0 1 52.00 86.49 Tm (Urdu - Fluent | English - Upper-Intermediate) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000212 00000 n 
+0000000354 00000 n 
+0000005520 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+5622
+%%EOF

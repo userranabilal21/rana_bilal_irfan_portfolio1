@@ -1,0 +1,65 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 2336 >>
+stream
+0.85 w 0.55 0.55 0.55 RG
+56 706 m 539 706 l S
+0.6 w 0.72 0.72 0.72 RG
+56 82 m 539 82 l S
+BT /F2 8.5 Tf 56 64 Td (Placeholder resume. Replace public/resume/resume.pdf with your own CV.) Tj ET
+BT /F1 26 Tf 56 756 Td (Your Name) Tj ET
+BT /F2 11.5 Tf 56 732 Td (Creative Developer & Technologist) Tj ET
+BT /F2 10 Tf 56 714 Td (Your City - open to remote   |   hello@yourname.dev   |   yourname.dev) Tj ET
+BT /F1 12 Tf 56 664 Td (PROFILE) Tj ET
+BT /F2 9.8 Tf 56 648 Td (Creative developer building interactive, accessible product interfaces with React, Next.js,) Tj ET
+BT /F2 9.8 Tf 56 634 Td (TypeScript, Three.js and modern CSS. Comfortable across the stack, from data modelling to) Tj ET
+BT /F2 9.8 Tf 56 620 Td (motion, with a focus on performance, typed architecture and interface craft.) Tj ET
+BT /F1 12 Tf 56 584 Td (SKILLS) Tj ET
+BT /F2 9.8 Tf 56 568 Td (Frontend: HTML5, CSS3, JavaScript, TypeScript, React, Next.js, Tailwind CSS) Tj ET
+BT /F2 9.8 Tf 56 554 Td (Backend: Node.js, Express.js, MongoDB, Java) Tj ET
+BT /F2 9.8 Tf 56 540 Td (Creative: Three.js, WebGL, React Three Fiber, GSAP, Framer Motion, Figma) Tj ET
+BT /F2 9.8 Tf 56 526 Td (Tooling: Git, GitHub, VS Code, AI-assisted development workflows) Tj ET
+BT /F1 12 Tf 56 490 Td (SELECTED WORK) Tj ET
+BT /F1 10.4 Tf 56 472 Td (Developer Portfolio - Next.js, React Three Fiber, Tailwind CSS, Framer Motion) Tj ET
+BT /F2 9.8 Tf 56 457 Td (Real-time 3D portfolio with interactive WebGL scenes and scroll-driven motion.) Tj ET
+BT /F1 10.4 Tf 56 433 Td (FinScope - Next.js, TypeScript, Tailwind CSS, Recharts) Tj ET
+BT /F2 9.8 Tf 56 418 Td (Financial intelligence dashboard concept pairing dense data with a calm visual system.) Tj ET
+BT /F1 10.4 Tf 56 394 Td (ConnectNova - React, Next.js, TypeScript, Zod) Tj ET
+BT /F2 9.8 Tf 56 379 Td (Community-first social platform interface built around readable, low-noise feeds.) Tj ET
+BT /F1 12 Tf 56 343 Td (LEARNING JOURNEY) Tj ET
+BT /F2 9.8 Tf 56 327 Td (Web foundations, component architecture, full-stack APIs, design engineering, real-time 3D.) Tj ET
+BT /F1 12 Tf 56 291 Td (EDUCATION) Tj ET
+BT /F2 9.8 Tf 56 275 Td (Add your degree, institution and graduation year here.) Tj ET
+BT /F1 12 Tf 56 239 Td (CERTIFICATIONS) Tj ET
+BT /F2 9.8 Tf 56 223 Td (Add your certifications here \(name, issuer, year, verification link\).) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000002638 00000 n 
+0000002740 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2837
+%%EOF
