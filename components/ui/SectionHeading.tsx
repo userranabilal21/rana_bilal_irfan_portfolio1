@@ -10,6 +10,12 @@ type SectionHeadingProps = {
   className?: string;
   align?: "left" | "center";
   action?: ReactNode;
+  /**
+   * Heading level. Sections are `h2`; a section that is also a page's primary
+   * title passes `h1` so every route has exactly one top-level heading. Both
+   * levels share the same base typography, so the visual result is identical.
+   */
+  as?: "h1" | "h2";
 };
 
 export function SectionHeading({
@@ -20,6 +26,7 @@ export function SectionHeading({
   className,
   align = "left",
   action,
+  as: Heading = "h2",
 }: SectionHeadingProps) {
   return (
     <ScrollReveal
@@ -39,9 +46,9 @@ export function SectionHeading({
           <span className="h-px w-10 bg-white/20" aria-hidden="true" />
           <span>{eyebrow}</span>
         </div>
-        <h2 className="mt-5 max-w-3xl text-[clamp(2rem,4.4vw,3.6rem)] leading-[1.02]">
+        <Heading className="mt-5 max-w-3xl text-[clamp(2rem,4.4vw,3.6rem)] leading-[1.02]">
           {title}
-        </h2>
+        </Heading>
         {description ? (
           <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-ash">
             {description}

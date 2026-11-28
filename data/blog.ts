@@ -268,10 +268,10 @@ High-DPI screens can multiply fragment shader cost by 4x or more. Capping \`dpr\
       "Sample draft: structuring typed financial context before passing it to a model, so AI output stays grounded in real portfolio data.",
     date: "2026-11-15",
     categories: ["AI", "TypeScript", "JavaScript"],
-    tags: ["AI", "FinScope", "TypeScript"],
+    tags: ["AI", "Dashboards", "TypeScript"],
     isDraft: true,
     blocks: parse(`
-This sample draft outlines the design principles behind AI-assisted market intelligence in FinScope: treating AI as a structured summarisation layer rather than a detached chat box.
+This sample draft outlines design principles for AI-assisted summaries in financial dashboards: treating AI as a structured summarisation layer rather than a detached chat box.
 
 ## Normalise data before prompting
 

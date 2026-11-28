@@ -34,7 +34,7 @@ Identity, professional titles and every social link live in **one file**:
 | `data/profile.ts` | Full name, initials, titles, headline, intro, email, location, résumé path, canonical URL, GitHub / LinkedIn / Instagram / Facebook / X |
 | `data/personal.ts` | Hero, About, Contact and SEO copy — reads identity from `profile.ts` |
 | `data/social.ts` | Socials derived from `profile.ts` (verified only) + navigation |
-| `data/projects.ts` | Four project case studies: FinScope, ConnectNova, Tax Cover Slip Generator, this portfolio |
+| `data/projects.ts` | The twelve live projects, each with its exact URL, screenshot and case-study slug |
 | `data/skills.ts` | 29 technologies in six categories, each with an icon and accent |
 | `data/experience.ts` | Learning-journey timeline |
 | `data/services.ts` | Service cards |
@@ -52,12 +52,10 @@ Open Graph with `NEXT_PUBLIC_SITE_URL` (falls back to `https://ranabilalirfan.de
 
 ### Screenshots
 
-`public/projects/*.jpg` currently contain **generated preview artwork**, not
-screenshots of the running apps. To use real captures, drop the files in
-`public/projects/` and list them in the project's `images` array — the card,
-case-study modal and gallery all read from there. A project with no images (the
-Tax Cover Slip Generator) renders a code-built A4 layout preview instead of an
-unrelated stock photo.
+`public/projects/*.jpg` holds one screenshot per live project, named after its
+`data/projects.ts` entry. The card, case-study modal, detail page and gallery all
+read the first image in that project's `images` array. A project with no image
+renders a code-built layout preview instead of an unrelated stock photo.
 
 ### Résumé
 

@@ -24,9 +24,11 @@ const stateStyles: Record<string, string> = {
 type ExperienceProps = {
   /** Homepage preview: three milestones in a grid plus a link to the full page. */
   preview?: boolean;
+  /** `h1` when this section is the page's primary title (see /experience). */
+  headingAs?: "h1" | "h2";
 };
 
-export function Experience({ preview = false }: ExperienceProps) {
+export function Experience({ preview = false, headingAs = "h2" }: ExperienceProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const lineRef = useRef<HTMLDivElement>(null);
   const near = useNearViewport(sectionRef, "700px");
@@ -133,6 +135,7 @@ export function Experience({ preview = false }: ExperienceProps) {
 
       <div className={cn(shell, sectionPadding, "relative")}>
         <SectionHeading
+          as={headingAs}
           index="04"
           eyebrow="Experience & education"
           title={

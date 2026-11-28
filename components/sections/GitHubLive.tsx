@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, GitFork, Star } from "lucide-react";
+import { useNearViewport } from "@/hooks/useNearViewport";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GithubIcon } from "@/components/ui/BrandIcons";
 import { profile } from "@/data/profile";
@@ -34,9 +35,15 @@ function formatRelative(iso: string): string {
  * the panel says so and points at the profile, so the page never breaks.
  */
 export function GitHubLive() {
+  const sectionRef = useRef<HTMLElement>(null);
   const [state, setState] = useState<State>({ status: "loading" });
+  // The section sits well below the fold on every page that uses it, so its
+  // request waits until the reader is close instead of competing with the
+  // first load.
+  const near = useNearViewport(sectionRef, "600px");
 
   useEffect(() => {
+    if (!near) return;
     const controller = new AbortController();
 
     async function load() {
@@ -74,10 +81,11 @@ export function GitHubLive() {
 
     load();
     return () => controller.abort();
-  }, []);
+  }, [near]);
 
   return (
     <section
+      ref={sectionRef}
       id="github-live"
       className={cn(shell, sectionPadding, "relative scroll-mt-24")}
     >
@@ -90,7 +98,7 @@ export function GitHubLive() {
             <span className="text-gradient">read straight from GitHub.</span>
           </>
         }
-        description="Profile, repositories and languages come from the GitHub API, cached for an hour. Counts are exactly what GitHub reports."
+        description="Repositories, languages and recent activity from Rana's public GitHub profile."
         action={
           <a
             href={profile.links.github.url ?? "https://github.com/userranabilal21"}

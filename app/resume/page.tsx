@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "ATS-friendly resume of Rana Muhammad Bilal Irfan, junior full-stack developer and web developer in Karachi. Downloadable as a PDF generated from the same verified data as this site.",
+    "Resume of Rana Muhammad Bilal Irfan, junior full-stack developer and web developer in Karachi. Download the one-page PDF or read it here.",
   alternates: { canonical: "/resume" },
 };
 
@@ -208,12 +208,6 @@ export default function ResumePage() {
           </p>
         </section>
 
-        <footer className="mt-6 border-t border-black/15 pt-3 text-[10px] leading-relaxed break-words text-[#6a6e62]">
-          This resume is generated from the same verified data files that power
-          this site (<code className="break-all">{resume.resumePath}</code>).
-          No employment history, client, certification or metric is claimed
-          beyond what is listed.
-        </footer>
       </article>
     </div>
   );

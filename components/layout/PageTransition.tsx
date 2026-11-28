@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
 /**
  * Page-level entrance for the App Router.
@@ -13,12 +13,16 @@ import type { ReactNode } from "react";
 export function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const reduced = useReducedMotion();
+  // The fade is a navigation cue, not a first-paint one: fading the page in on
+  // load kept the whole hero transparent for ~0.5s and stopped the browser from
+  // painting the LCP candidate at all. It now runs only for in-app navigation.
+  const [landingPath] = useState(pathname);
 
   return (
     <main
       id="main"
       key={pathname}
-      className={reduced ? undefined : "page-enter"}
+      className={reduced || pathname === landingPath ? undefined : "page-enter"}
     >
       {children}
     </main>

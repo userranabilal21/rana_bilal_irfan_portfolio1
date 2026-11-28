@@ -27,13 +27,13 @@ export type Accomplishment = {
 export const achievementStats: AchievementStat[] = [
   {
     value: projects.filter((project) => project.status === "completed").length,
-    label: "Completed projects",
-    note: "FinScope and the tax cover slip generator",
+    label: "Live projects",
+    note: "Published across Netlify and Vercel",
   },
   {
     value: projects.filter((project) => project.status !== "upcoming").length,
     label: "Documented projects",
-    note: "Completed and in-development work, each with a case study",
+    note: "Each with a live link and its own case-study page",
   },
   {
     value: skills.length,
@@ -49,34 +49,34 @@ export const achievementStats: AchievementStat[] = [
 
 export const accomplishments: Accomplishment[] = [
   {
-    id: "finscope",
-    title: "FinScope: one model, many financial views",
+    id: "live-projects",
+    title: "Twelve projects, every one live",
     detail:
-      "A full-stack platform where dashboards, charts, market news, analytics and paper trading share one model, so a position and the market context behind it can be read in the same place.",
-    tags: ["React", "TypeScript", "PostgreSQL"],
+      "Twelve responsive sites and apps published to Netlify and Vercel, each with a real screenshot, the exact live URL and its own case-study route.",
+    tags: ["Responsive", "Live links", "Case studies"],
     icon: "code",
   },
   {
-    id: "print",
-    title: "A print layout that matches the preview",
+    id: "navigation",
+    title: "One click from a card to the real site",
     detail:
-      "The tax cover slip generator produces A4 documents from browser state with print-specific CSS, so client details land on paper exactly where the preview put them.",
-    tags: ["HTML", "CSS", "Print"],
+      "Every project card opens its deployed site in a new tab. A repository link appears only where one exists.",
+    tags: ["Navigation", "Live links"],
     icon: "puzzle",
   },
   {
     id: "performance",
-    title: "WebGL on a performance budget",
+    title: "3D that stays light",
     detail:
-      "Every canvas in this portfolio caps device pixel ratio, reduces geometry detail and particle counts on small screens, and is code-split behind Suspense with a static fallback.",
-    tags: ["Three.js", "R3F", "Suspense"],
+      "The interactive scenes use less geometry and fewer particles on small screens, with a static fallback while they load.",
+    tags: ["3D", "Performance", "Fallback"],
     icon: "compass",
   },
   {
     id: "typed",
-    title: "Typed from data layer to interface",
+    title: "Built with TypeScript end to end",
     detail:
-      "Content models, form schemas, 3D scene props and animation hooks are all typed. The production build runs a full TypeScript check with strict mode enabled.",
+      "The content models, forms and 3D scene props are all typed, so the interface and the data stay in step.",
     tags: ["TypeScript", "Zod", "Next.js"],
     icon: "layers",
   },

@@ -50,7 +50,7 @@ const emailFallback = directEmail
 function deliveryMessage(code: string | undefined): string {
   switch (code) {
     case "not_configured":
-      return `Email delivery is not configured on this deployment, so your message was not sent.${emailFallback} It starts sending as soon as RESEND_API_KEY and CONTACT_TO_EMAIL are set on the server.`;
+      return `Email delivery is unavailable right now, so your message was not sent.${emailFallback}`;
     case "rate_limited":
       return `Too many messages from this network in a short window. Please try again in a few minutes.${emailFallback}`;
     case "delivery_failed":
@@ -89,7 +89,12 @@ function Field({ id, label, error, children, className }: FieldProps) {
   );
 }
 
-export function Contact() {
+type ContactProps = {
+  /** `h1` when this section is the page's primary title (see /contact). */
+  headingAs?: "h1" | "h2";
+};
+
+export function Contact({ headingAs = "h2" }: ContactProps) {
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
   >("idle");
@@ -171,6 +176,7 @@ export function Contact() {
 
       <div className={cn(shell, sectionPadding, "relative")}>
         <SectionHeading
+          as={headingAs}
           index="10"
           eyebrow={personal.contact.eyebrow}
           title={
@@ -198,7 +204,7 @@ export function Contact() {
                   Thanks, {submitted.name.split(" ")[0]}.
                 </h3>
                 <p className="mt-3 max-w-md text-[13.5px] leading-relaxed text-ash">
-                  Your message was sent. I read every one and will reply to{" "}
+                  Your message was sent. I&apos;ll reply to{" "}
                   <span className="text-bone/85">{submitted.email}</span> as soon
                   as I can.
                 </p>

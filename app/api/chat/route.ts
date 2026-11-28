@@ -81,12 +81,12 @@ export async function POST(request: Request) {
     );
   }
 
-  const topic = findChatAnswer(question);
+  const result = findChatAnswer(question);
 
   return NextResponse.json({
     ok: true,
     transport: "local",
-    topicId: topic?.id ?? null,
-    reply: topic?.answer ?? fallbackAnswer,
+    topicId: result?.topicId ?? null,
+    reply: result?.answer ?? fallbackAnswer,
   });
 }

@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { formatPkr, pricing, pricingNote } from "@/data/pricing";
 import { services } from "@/data/services";
 import { shell, sectionPadding } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -24,19 +25,25 @@ const icons: Record<string, LucideIcon> = {
   sparkles: Sparkles,
 };
 
-export function Services() {
+type ServicesProps = {
+  /** `h1` when this section is the page's primary title (see /services). */
+  headingAs?: "h1" | "h2";
+};
+
+export function Services({ headingAs = "h2" }: ServicesProps) {
   return (
     <section id="services" className={cn(shell, sectionPadding, "scroll-mt-24")}>
       <SectionHeading
+        as={headingAs}
         index="05"
         eyebrow="Services"
         title={
           <>
-            Capabilities for teams that care{" "}
-            <span className="text-gradient">how it feels.</span>
+            What I can build{" "}
+            <span className="text-gradient">for your next project.</span>
           </>
         }
-        description="A focused set of capabilities, scoped around the actual problem rather than a fixed package."
+        description="Frontend, full-stack and interactive work, scoped around what the project actually needs."
         action={
           <div className="text-[11px] text-ash">
             <p className="uppercase tracking-[0.2em]">Working with</p>
@@ -45,27 +52,43 @@ export function Services() {
         }
       />
 
-      <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-[10px] tracking-[0.22em] text-ash uppercase">
-            Pricing
-          </p>
-          <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-bone/70">
-            Projects are quoted from scope: pages, features, integrations and
-            timeline. No price or delivery date is promised before that scope is
-            agreed.
-          </p>
+      <div className="mt-8 rounded-[1.4rem] border border-white/10 bg-white/[0.02] p-5 sm:p-7">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-[10px] tracking-[0.22em] text-ash uppercase">
+              Estimated starting prices
+            </p>
+            <p className="mt-2 max-w-2xl text-[13px] leading-relaxed text-bone/70">
+              {pricingNote}
+            </p>
+          </div>
+          <Link
+            href="/contact"
+            className="group inline-flex h-11 w-fit shrink-0 items-center gap-2 rounded-full bg-lime px-5 text-[13.5px] font-medium text-ink transition-colors hover:bg-[#d4ff70]"
+          >
+            Request a quote
+            <ArrowUpRight
+              className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              strokeWidth={2}
+            />
+          </Link>
         </div>
-        <Link
-          href="/contact"
-          className="group inline-flex h-11 w-fit shrink-0 items-center gap-2 rounded-full bg-lime px-5 text-[13.5px] font-medium text-ink transition-colors hover:bg-[#d4ff70]"
-        >
-          Request a quote
-          <ArrowUpRight
-            className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            strokeWidth={2}
-          />
-        </Link>
+
+        <ul className="mt-6 grid gap-x-8 gap-y-4 md:grid-cols-2">
+          {pricing.map((item) => (
+            <li key={item.id} className="border-t border-white/10 pt-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <p className="text-[13px] text-bone">{item.title}</p>
+                <p className="font-mono text-[10.5px] text-lime sm:text-[11px]">
+                  {formatPkr(item.min)} – {formatPkr(item.max)}
+                </p>
+              </div>
+              <p className="mt-1 text-[11px] leading-relaxed text-ash">
+                {item.scope}
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -36,7 +36,13 @@ type Filter = SkillCategoryId | "all";
 const normalizeTech = (value: string) =>
   value.toLowerCase().replace(/\.js\b/g, "").replace(/\s+/g, " ").trim();
 
-export function Skills({ preview = false }: { preview?: boolean }) {
+type SkillsProps = {
+  preview?: boolean;
+  /** `h1` when this section is the page's primary title (see /skills). */
+  headingAs?: "h1" | "h2";
+};
+
+export function Skills({ preview = false, headingAs = "h2" }: SkillsProps) {
   const [filter, setFilter] = useState<Filter>("all");
   const [hovered, setHovered] = useState<Skill | null>(null);
 
@@ -81,6 +87,7 @@ export function Skills({ preview = false }: { preview?: boolean }) {
 
       <div className={cn(shell, "relative")}>
         <SectionHeading
+          as={headingAs}
           index="02"
           eyebrow="Technology & skills"
           title={
@@ -89,7 +96,7 @@ export function Skills({ preview = false }: { preview?: boolean }) {
               <span className="text-gradient">products that ship.</span>
             </>
           }
-          description="No proficiency scores — just the technologies I work with and what each is for. Filter the stack or hover a node to inspect it."
+          description="The technologies I work with, grouped by where they sit in the stack. Filter the list or open a node to read more."
           action={
             preview ? (
               <Link

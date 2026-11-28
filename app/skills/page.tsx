@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function SkillsPage() {
   return (
     <div className="pt-10 sm:pt-14">
-      <Skills />
+      <Skills headingAs="h1" />
     </div>
   );
 }

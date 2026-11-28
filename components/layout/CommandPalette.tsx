@@ -10,11 +10,13 @@ import {
   FileText,
   Home,
   Search,
+  Sparkles,
   Terminal,
   type LucideIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 import { personal } from "@/data/personal";
+import { projects } from "@/data/projects";
 import { navLinks } from "@/data/social";
 import { EASE } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -26,6 +28,8 @@ type PaletteItem = {
   icon: LucideIcon;
   href?: string;
   run?: () => void | Promise<void>;
+  /** Extra search terms that are not shown in the row (category, stack). */
+  keywords?: string;
 };
 
 const routeIcons: Record<string, LucideIcon> = {
@@ -53,6 +57,7 @@ export function CommandPalette() {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const restoreFocus = useRef<HTMLElement | null>(null);
 
   const items = useMemo<PaletteItem[]>(() => {
@@ -79,12 +84,35 @@ export function CommandPalette() {
         href: "/resume",
       },
       {
+        id: "experiences",
+        label: "Interactive experiences",
+        hint: "/experiences",
+        icon: Sparkles,
+        href: "/experiences",
+      },
+      {
         id: "terminal",
         label: "Interactive terminal",
         hint: "/about#terminal",
         icon: Terminal,
         href: "/about#terminal",
       },
+      // Every project case study is a real route; the keywords come from the
+      // project's own category and stack, so nothing is invented here.
+      ...projects.map((project) => ({
+        id: `project-${project.slug}`,
+        label: project.name,
+        hint: `/projects/${project.slug}`,
+        icon: ArrowUpRight,
+        href: `/projects/${project.slug}`,
+        keywords: [
+          project.category,
+          project.description,
+          ...project.tech,
+          "project",
+          "case study",
+        ].join(" "),
+      })),
     ];
 
     if (personal.email) {
@@ -111,7 +139,9 @@ export function CommandPalette() {
     const term = query.trim().toLowerCase();
     if (!term) return items;
     return items.filter((item) =>
-      `${item.label} ${item.hint}`.toLowerCase().includes(term),
+      `${item.label} ${item.hint} ${item.keywords ?? ""}`
+        .toLowerCase()
+        .includes(term),
     );
   }, [items, query]);
 
@@ -128,18 +158,18 @@ export function CommandPalette() {
     setActive(0);
   }, []);
 
+  const toggle = useCallback(() => {
+    if (open) close();
+    else openPalette();
+  }, [close, open, openPalette]);
+
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      const isShortcut = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
+      const isShortcut =
+        (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
       if (isShortcut) {
         event.preventDefault();
-        setOpen((current) => {
-          if (current) return false;
-          restoreFocus.current = document.activeElement as HTMLElement | null;
-          return true;
-        });
-        setQuery("");
-        setActive(0);
+        toggle();
         return;
       }
       if (event.key === "Escape") close();
@@ -153,7 +183,7 @@ export function CommandPalette() {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("palette:open", onOpenEvent);
     };
-  }, [close, openPalette]);
+  }, [close, openPalette, toggle]);
 
   useEffect(() => {
     if (!open) {
@@ -185,6 +215,25 @@ export function CommandPalette() {
     },
     [close, router],
   );
+
+  // The palette is the only thing on screen while open, so Tab must not walk
+  // into the page behind it.
+  const trapTab = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Tab") return;
+    const focusable = panelRef.current?.querySelectorAll<HTMLElement>(
+      "input, button:not([disabled])",
+    );
+    if (!focusable?.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
 
   const onInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "ArrowDown") {
@@ -223,6 +272,8 @@ export function CommandPalette() {
           }}
         >
           <motion.div
+            ref={panelRef}
+            onKeyDown={trapTab}
             initial={reduced ? undefined : { opacity: 0, y: -12, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={reduced ? undefined : { opacity: 0, y: -8, scale: 0.99 }}
@@ -246,7 +297,7 @@ export function CommandPalette() {
                   results[active] ? `palette-item-${results[active].id}` : undefined
                 }
                 aria-label="Search pages"
-                placeholder="Jump to a page or run an action…"
+                placeholder="Jump to a page, project or action…"
                 className="min-w-0 flex-1 bg-transparent text-[14px] text-bone placeholder:text-ash/50 focus:outline-none"
                 autoComplete="off"
                 spellCheck={false}

@@ -2,9 +2,8 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Download, Mail, Sparkles } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { MagneticButton } from "@/components/animations/MagneticButton";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
@@ -15,7 +14,7 @@ import { SocialLinks } from "@/components/ui/SocialLinks";
 import { personal } from "@/data/personal";
 import { profile } from "@/data/profile";
 import { skills } from "@/data/skills";
-import { EASE, PRELOADER_KEY, shell } from "@/lib/constants";
+import { shell } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 const HeroScene = dynamic(() => import("@/components/canvas/HeroScene"), {
@@ -31,17 +30,8 @@ const chips = [
 ];
 
 export function Hero() {
-  const reduced = useReducedMotion();
-  const [introDelay, setIntroDelay] = useState(0.15);
   const glowRef = useRef<HTMLDivElement>(null);
   const { scrollTo } = useSmoothScroll();
-
-  useEffect(() => {
-    // Only wait for the loader when it is actually going to play, and only for
-    // as long as it takes (650 ms + its 220 ms hide timer). A first visit used
-    // to sit through 1.75 s of empty hero because of an older, longer loader.
-    if (sessionStorage.getItem(PRELOADER_KEY) !== "1") setIntroDelay(0.9);
-  }, []);
 
   const handleGlow = (event: React.PointerEvent<HTMLElement>) => {
     const el = glowRef.current;
@@ -53,6 +43,10 @@ export function Hero() {
 
   const githubUrl = profile.links.github.url;
   const linkedinUrl = profile.links.linkedin.url;
+
+  // The name is plain text: it is the largest thing on the first screen and the
+  // LCP candidate, so it paints in its final position immediately. Only the
+  // decorative chrome around it animates.
 
   const marqueeItems = skills
     .filter((skill) =>
@@ -88,23 +82,19 @@ export function Hero() {
         )}
       >
         <div className="relative z-10">
-          <motion.div
-            initial={reduced ? undefined : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: introDelay }}
-            className="flex flex-wrap items-center gap-3"
+          <div
+            className="hero-rise flex flex-wrap items-center gap-3"
+            style={{ animationDelay: "40ms" }}
           >
             <span className="h-px w-8 bg-lime" aria-hidden="true" />
             <span className="text-[11px] tracking-[0.22em] text-ash uppercase">
               {personal.hero.kicker}
             </span>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={reduced ? undefined : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: introDelay + 0.05 }}
-            className="mt-5 inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 backdrop-blur-sm"
+          <div
+            className="hero-rise mt-5 inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 backdrop-blur-sm"
+            style={{ animationDelay: "80ms" }}
           >
             <span
               className={cn(
@@ -124,7 +114,7 @@ export function Hero() {
             <span className="hidden font-mono text-[10px] tracking-[0.12em] text-ash sm:inline">
               Junior Full Stack Developer
             </span>
-          </motion.div>
+          </div>
 
           <h1 className="mt-7">
             <span className="sr-only">
@@ -135,22 +125,18 @@ export function Hero() {
               aria-hidden="true"
               className="block overflow-hidden pb-[0.08em]"
             >
-              <motion.span
+              <span
+                data-hero-name
                 className="block text-[clamp(2.2rem,6.4vw,4.2rem)] leading-[0.94] font-medium tracking-[-0.04em] text-bone uppercase text-balance"
-                initial={reduced ? undefined : { y: "110%" }}
-                animate={{ y: "0%" }}
-                transition={{ duration: 1, delay: introDelay + 0.08, ease: EASE }}
               >
                 {personal.hero.name}
-              </motion.span>
+              </span>
             </span>
           </h1>
 
-          <motion.ul
-            initial={reduced ? undefined : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: introDelay + 0.22 }}
-            className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-2"
+          <ul
+            className="hero-rise mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-2"
+            style={{ animationDelay: "200ms" }}
           >
             {personal.hero.titles.map((title, index) => (
               <li key={title} className="flex items-center gap-2.5">
@@ -165,32 +151,23 @@ export function Hero() {
                 </span>
               </li>
             ))}
-          </motion.ul>
+          </ul>
 
-          <motion.p
-            initial={reduced ? undefined : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: introDelay + 0.3 }}
-            className="mt-6 max-w-xl text-[clamp(1.3rem,2.9vw,2rem)] leading-[1.18] tracking-[-0.025em] text-bone/90"
-          >
+          {/* The headline and the supporting line are the LCP block: they paint
+              at full opacity with no entrance delay, so nothing is hidden while
+              React hydrates. */}
+          <p className="mt-6 max-w-xl text-[clamp(1.3rem,2.9vw,2rem)] leading-[1.18] tracking-[-0.025em] text-bone/90">
             {personal.hero.headline.lead}{" "}
             <span className="text-gradient">{personal.hero.headline.accent}</span>
-          </motion.p>
+          </p>
 
-          <motion.p
-            initial={reduced ? undefined : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: introDelay + 0.4 }}
-            className="mt-5 max-w-lg text-[14.5px] leading-relaxed text-ash sm:text-[15px]"
-          >
+          <p className="mt-5 max-w-lg text-[14.5px] leading-relaxed text-ash sm:text-[15px]">
             {personal.hero.supporting}
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={reduced ? undefined : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: introDelay + 0.5 }}
-            className="mt-8 flex flex-wrap items-center gap-2.5"
+          <div
+            className="hero-rise mt-8 flex flex-wrap items-center gap-2.5"
+            style={{ animationDelay: "340ms" }}
           >
             <MagneticButton>
               <a
@@ -220,6 +197,20 @@ export function Hero() {
               >
                 <Mail className="size-4" strokeWidth={1.7} />
                 {personal.hero.secondaryCta.label}
+              </Link>
+            </MagneticButton>
+
+            <MagneticButton strength={10}>
+              <Link
+                href="/experiences"
+                className="group inline-flex h-12 items-center gap-2 rounded-full border border-violet/40 bg-violet/10 px-5 text-[13.5px] text-bone transition-colors hover:border-violet/70 hover:bg-violet/15"
+              >
+                <Sparkles className="size-4 text-violet" strokeWidth={1.8} />
+                Enter Interactive Mode
+                <ArrowUpRight
+                  className="size-3.5 text-violet transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  strokeWidth={2}
+                />
               </Link>
             </MagneticButton>
 
@@ -257,13 +248,11 @@ export function Hero() {
                 Resume
               </a>
             ) : null}
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={reduced ? undefined : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: introDelay + 0.68 }}
-            className="mt-9 flex flex-wrap items-center gap-4"
+          <div
+            className="hero-rise mt-9 flex flex-wrap items-center gap-4"
+            style={{ animationDelay: "430ms" }}
           >
             <SocialLinks />
             {personal.location ? (
@@ -275,7 +264,7 @@ export function Hero() {
                 <p className="text-[12px] text-ash/80">{personal.location}</p>
               </>
             ) : null}
-          </motion.div>
+          </div>
         </div>
 
         <div className="relative">

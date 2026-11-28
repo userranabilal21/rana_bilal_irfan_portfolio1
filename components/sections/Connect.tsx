@@ -48,11 +48,11 @@ export function Connect() {
               <span className="text-gradient">elsewhere.</span>
             </>
           }
-          description="Social profiles and email. Every link points to a real account."
+          description="GitHub, LinkedIn, email and social profiles."
           action={
             <div className="flex items-center gap-2 rounded-full border border-lime/25 bg-lime/[0.06] px-3.5 py-2 text-[11px] text-lime">
               <span className="relative size-1.5 rounded-full bg-lime status-dot" />
-              {socials.length} verified {socials.length === 1 ? "profile" : "profiles"}
+              {socials.length} {socials.length === 1 ? "profile" : "profiles"}
             </div>
           }
         />

@@ -16,6 +16,7 @@ export default function BlogPage() {
   return (
     <section className={cn(shell, sectionPadding, "relative scroll-mt-24 pt-32 sm:pt-36")}>
       <SectionHeading
+        as="h1"
         index="13"
         eyebrow="Blog"
         title={

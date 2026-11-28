@@ -7,10 +7,11 @@ import {
   MeshDistortMaterial,
   Sparkles,
 } from "@react-three/drei";
-import { Canvas, useFrame } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
 import { Suspense, useRef } from "react";
 import * as THREE from "three";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { SceneCanvas } from "@/components/canvas/SceneCanvas";
 
 type SculptureProps = {
   mobile: boolean;
@@ -133,7 +134,7 @@ export default function HeroScene() {
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
 
   return (
-    <Canvas
+    <SceneCanvas
       dpr={[1, mobile ? 1.5 : 2]}
       camera={{ position: [0, 0, 5.6], fov: 42 }}
       gl={{
@@ -179,6 +180,6 @@ export default function HeroScene() {
           />
         </Environment>
       </Suspense>
-    </Canvas>
+    </SceneCanvas>
   );
 }

@@ -45,31 +45,15 @@ export const faqs: FaqItem[] = [
     question: "What technologies do you work with?",
     answer: [
       "Frontend: HTML, CSS, JavaScript, TypeScript, React, Next.js and Tailwind CSS. Backend: Node.js, Express.js and Java. Databases: MongoDB and PostgreSQL. Design and creative: Figma and Three.js.",
-      "The Skills page lists each technology with what it is used for, and links the projects where it appears.",
+      "The Skills page lists each technology with what it is used for.",
     ],
   },
   {
     id: "projects",
     question: "What projects have you built?",
     answer: [
-      "Four projects are documented here: FinScope (completed), ConnectNova (in progress), the Tax Cover Slip Generator (completed) and this 3D developer portfolio (in development).",
-      "Each has a case study covering the overview, problem, solution, stack, features and challenges — with real screenshots where they exist.",
-    ],
-  },
-  {
-    id: "finscope",
-    question: "What is FinScope?",
-    answer: [
-      "FinScope is a completed personal finance and market intelligence platform. It brings financial dashboards, market information, interactive charts, financial analytics, market news, paper trading and portfolio views into one workspace.",
-      "The views share one data model, so a position, its analytics and the market context behind it stay consistent wherever they appear.",
-    ],
-  },
-  {
-    id: "connectnova",
-    question: "What is ConnectNova?",
-    answer: [
-      "ConnectNova is a web and Android-oriented digital platform concept that is still in progress. The focus is a modern, responsive, user-friendly frontend, with business-oriented functionality planned as the product takes shape.",
-      "Its finished feature list and final stack are not published yet. They are shown as pending rather than guessed, and the case study fills in as the work ships.",
+      "Twelve live projects are collected here: Spice & Grill, Quote Generator, Shop Luxe, Saylani Assignment, Saylani Form, Saylani Website, Mehran Attire, Anti, 3D Highway Racing, Marvi Watches, Birthday Surprise and Tax Guide Pakistan.",
+      "Each one links to its live site and has its own case-study page.",
     ],
   },
   {
@@ -77,14 +61,14 @@ export const faqs: FaqItem[] = [
     question: "Do you have professional experience?",
     answer: [
       "No formal employment is claimed. The experience listed is student developer work on personal projects — designing, building and documenting web applications end to end.",
-      "The resume states this plainly rather than presenting study or personal projects as commercial experience.",
+      "The resume is clear that this is student work, not commercial employment.",
     ],
   },
   {
     id: "work",
     question: "Are you available for freelance work?",
     answer: [
-      "Yes — internships, junior roles and freelance work on responsive websites and full-stack web applications. Pricing is quoted per project based on pages, features, integrations and timeline; no fixed packages or prices are published, and no delivery date is promised before the scope is agreed.",
+      "Yes — internships, junior roles and freelance work on responsive websites and full-stack web applications. Starting ranges for common website types are listed on the Services page; every project is quoted individually once the scope is agreed.",
       "The contact page has the form, email and phone number.",
     ],
   },
@@ -92,7 +76,7 @@ export const faqs: FaqItem[] = [
     id: "contact",
     question: "How can someone contact you or get the resume?",
     answer: [
-      `Email ${resume.identity.email} or call ${resume.identity.phone}. GitHub, LinkedIn and X are linked in the footer and on the contact page.`,
+      `Email ${resume.identity.email} or call ${resume.identity.phone}. All social links are in the footer and on the contact page.`,
       "The resume is at /resume, with a one-page ATS-friendly PDF generated from the same verified data and a direct download button.",
     ],
   },

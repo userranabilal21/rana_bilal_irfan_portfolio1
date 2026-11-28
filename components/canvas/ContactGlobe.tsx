@@ -1,9 +1,10 @@
 "use client";
 
-import { Canvas, useFrame } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { SceneCanvas } from "@/components/canvas/SceneCanvas";
 
 const RADIUS = 1.65;
 
@@ -106,7 +107,7 @@ export default function ContactGlobe() {
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
 
   return (
-    <Canvas
+    <SceneCanvas
       dpr={[1, mobile ? 1.4 : 1.8]}
       camera={{ position: [0, 0, 5.2], fov: 42 }}
       gl={{ antialias: true, alpha: true }}
@@ -115,6 +116,6 @@ export default function ContactGlobe() {
       <directionalLight position={[3, 4, 4]} intensity={2.2} />
       <pointLight position={[-3, -2, -2]} intensity={16} color="#a78bfa" />
       <Globe reduced={reduced} />
-    </Canvas>
+    </SceneCanvas>
   );
 }

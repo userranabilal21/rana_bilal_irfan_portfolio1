@@ -282,7 +282,7 @@ export function Terminal() {
               <span className="text-gradient">a direct question.</span>
             </>
           }
-          description="A small terminal wired to the same data files as the rest of the site. Every answer comes from profile, skills, projects and the learning timeline — nothing is hard-coded in the interface."
+          description="A quick way to browse the same profile, skills and projects without leaving the page. Type help to see the commands."
           action={
             <div className="flex items-center gap-2 rounded-full border border-lime/25 bg-lime/[0.06] px-3.5 py-2 text-[11px] text-lime">
               <TerminalIcon className="size-3.5" strokeWidth={1.8} />

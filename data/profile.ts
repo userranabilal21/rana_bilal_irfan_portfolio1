@@ -50,11 +50,12 @@ export type Profile = {
 };
 
 export const profile: Profile = {
-  fullName: resume.identity.fullName,
+  // Display name used across the site; the legal full name stays in the resume.
+  fullName: resume.identity.shortName,
   initials: "RB",
   professionalTitle: resume.identity.title,
   titles: ["Junior Full Stack Developer", "Web Developer"],
-  headline: "Building Digital Experiences & Scalable Systems.",
+  headline: "Building digital experiences that work everywhere.",
   shortIntro:
     "I'm a junior full-stack developer and FSc Pre-Engineering student in Karachi, building modern, responsive web applications — from typed React interfaces to the APIs and databases behind them.",
 

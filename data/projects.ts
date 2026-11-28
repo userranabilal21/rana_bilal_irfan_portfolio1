@@ -1,16 +1,13 @@
 /**
- * Real project content.
+ * The twelve live projects shown across the portfolio.
  *
- * Only details supplied by Rana Bilal Irfan are stated as fact. Fields that are
- * still unknown stay `null` or empty and the UI renders an explicit
- * "not added yet" state instead of inventing a URL, a feature or a stack.
+ * Every entry below is a real, published site. The name, category and one-line
+ * description come from the page itself; the live URL is exact and opens in a
+ * new tab. No repository link is invented, no feature list is claimed and no
+ * technology stack is guessed — where a detail is unknown the UI shows nothing
+ * rather than filling it in.
  *
- * Screenshots: `images` points at files in /public/projects. Drop a real
- * screenshot in that folder and add its path here — the showcase, card and
- * case-study modal pick it up automatically.
- *
- * The fifth entry is deliberately an upcoming, experimental slot. It is not
- * presented as a shipped project anywhere in the interface.
+ * Screenshots live in /public/projects and are real captures of each site.
  */
 
 export type ProjectStatus = "completed" | "in-progress" | "upcoming";
@@ -26,7 +23,7 @@ export type Project = {
   features: string[];
   challenges: string[];
   tech: string[];
-  /** Preview images in /public/projects, in display order. Empty renders a built-in preview. */
+  /** Preview images in /public/projects, in display order. */
   images: string[];
   liveUrl: string | null;
   repoUrl: string | null;
@@ -34,192 +31,269 @@ export type Project = {
   /** Layout weight if a project is ever shown in a grid again. */
   size: "feature" | "wide" | "tall" | "standard";
   accent: "lime" | "violet";
-  /** Shown in the case study when some details are intentionally still missing. */
+  /** Optional note shown when a case study is still being documented. */
   pendingDetails?: string;
 };
 
 export const statusLabel: Record<ProjectStatus, string> = {
-  completed: "Completed",
+  completed: "Live",
   "in-progress": "In development",
   upcoming: "Upcoming",
 };
 
+const NO_DETAILS =
+  "A written case study has not been published for this project yet. The live site is the source of truth — open it from the button above.";
+
 export const projects: Project[] = [
   {
-    slug: "finscope",
-    name: "FinScope",
-    category: "Financial Technology",
+    slug: "spice-and-grill",
+    name: "Spice & Grill",
+    category: "Restaurant Website",
     description:
-      "A personal finance and market intelligence platform: financial dashboards, market information, analytics, interactive charts and paper trading in one workspace.",
+      "A restaurant website for Spice N Grill, a premium dining brand, built as a responsive single-page experience.",
     overview:
-      "FinScope is a personal finance and market intelligence web application that brings financial tracking, market information, analytics, charts and paper trading into one workspace. The interface pairs dense financial data with a calm, readable layout so a portfolio and the market context behind it can be read together.",
-    problem:
-      "Personal finance lives across broker apps, spreadsheets, calculators and news feeds. Each one uses its own layout and vocabulary, so answering a simple question — how is this position actually doing, and why — means stitching several tools together by hand.",
-    solution:
-      "A single dashboard with a shared data model: portfolio positions, market quotes, charts and news all reference the same instruments, so performance and market context stay consistent wherever they appear.",
-    features: [
-      "Financial dashboard with portfolio summaries",
-      "Market information across tracked instruments",
-      "Interactive charts",
-      "Market news",
-      "Financial analytics",
-      "Paper trading",
-      "Portfolio-related views",
-    ],
-    challenges: [
-      "Financial screens carry a lot of numbers; grouping them into a readable hierarchy without hiding the comparison was the main design problem.",
-      "Portfolio, analytics and paper-trading views all derive from the same positions, so the calculations live in one place rather than being repeated per screen.",
-      "Dense tables and charts have to stay legible on a phone without removing the data the user came for.",
-    ],
-    tech: ["React", "TypeScript", "Express.js", "PostgreSQL"],
-    images: ["/projects/finscope.jpg"],
-    liveUrl: null,
+      "Spice & Grill is a live restaurant website published on Netlify. It presents the Spice N Grill brand and its dining offering in a responsive layout that holds up from phone to desktop.",
+    problem: "",
+    solution: "",
+    features: [],
+    challenges: [],
+    tech: [],
+    images: ["/projects/spice-n-grill.jpg"],
+    liveUrl: "https://spicengrillpk.netlify.app/",
     repoUrl: null,
     status: "completed",
     size: "feature",
     accent: "lime",
   },
   {
-    slug: "connectnova",
-    name: "ConnectNova",
-    category: "Web Application",
+    slug: "quote-generator",
+    name: "Quote Generator",
+    category: "Web Tool",
     description:
-      "A web and Android-oriented digital platform concept: a modern, responsive frontend experience with room for business features as the product takes shape.",
+      "Quill, an AI-assisted quote generator that turns a short prompt into a written quote.",
     overview:
-      "ConnectNova is a digital platform concept aimed at web and Android, built around a modern frontend experience, a responsive interface and a user-friendly flow. Business-oriented functionality is planned rather than finished, so this case study only describes what is in progress — no completed feature is claimed.",
-    problem:
-      "A new web product has to earn trust quickly: the interface needs a clear hierarchy, the architecture has to survive growth, and the first version cannot become a dead end.",
-    solution:
-      "The project is organised around a structured application architecture with reusable interface patterns, so new functionality can be added without reworking the shell that holds it.",
+      "Quote Generator (Quill) is a live browser tool deployed on Netlify. You describe what you need and it composes a quote you can keep.",
+    problem: "",
+    solution: "",
     features: [],
     challenges: [],
     tech: [],
-    images: ["/projects/connectnova.jpg"],
-    liveUrl: null,
+    images: ["/projects/quote-generator.jpg"],
+    liveUrl: "https://quotegeneratord.netlify.app/",
     repoUrl: null,
-    status: "in-progress",
-    size: "tall",
+    status: "completed",
+    size: "standard",
     accent: "violet",
-    pendingDetails:
-      "ConnectNova is in progress: its page list, finished features and final stack are still being defined, so they are left empty on purpose rather than guessed. Add them in data/projects.ts as they ship and this case study fills in.",
   },
   {
-    slug: "tax-cover-slip-generator",
-    name: "Tax Cover Slip Generator",
-    category: "Productivity Software",
+    slug: "shop-luxe",
+    name: "Shop Luxe",
+    category: "E-commerce Storefront",
     description:
-      "A printable A4 tax cover slip generator built with HTML, CSS and JavaScript — client details in, print-ready documents out.",
+      "A premium e-commerce storefront built as a responsive shopping front end.",
     overview:
-      "A small, focused piece of business software: enter client details once, keep several clients side by side, and print a clean A4 cover slip for each one. No account, no backend — just the form, the data and the printed page.",
-    problem:
-      "Tax cover slips are usually prepared by hand in a word processor. Repeating client names, addresses and tax years for every file is slow, and the printed page drifts every time the content changes.",
-    solution:
-      "A single form with repeatable client entries, a live A4 preview and print-specific CSS so the document that leaves the printer matches the preview. Client data stays in the browser session.",
-    features: [
-      "Client name field",
-      "Address field",
-      "Mobile number field",
-      "Tax year field",
-      "Multiple client entries in one session",
-      "Automatic A4 page layout",
-      "Print-ready documents",
-    ],
-    challenges: [
-      "Making the on-screen preview and the printed A4 page agree — millimetre-level spacing, page margins and print colour handling are all handled in CSS.",
-      "Keeping repeated entries aligned and page-broken correctly while staying framework-free.",
-      "Long addresses and names that overflow a fixed line without breaking the printed layout.",
-    ],
-    tech: ["HTML", "CSS", "JavaScript"],
-    images: [],
-    liveUrl: null,
+      "Shop Luxe is a live premium e-commerce storefront on Netlify, designed around a clean product-first layout.",
+    problem: "",
+    solution: "",
+    features: [],
+    challenges: [],
+    tech: [],
+    images: ["/projects/shopluxe.jpg"],
+    liveUrl: "https://shopluxe1.netlify.app/",
+    repoUrl: null,
+    status: "completed",
+    size: "tall",
+    accent: "lime",
+  },
+  {
+    slug: "saylani-assignment",
+    name: "Saylani Assignment",
+    category: "Storefront",
+    description:
+      "Poko Beauty, a skincare and natural supplements storefront built for the Saylani assignment.",
+    overview:
+      "Saylani Assignment is the Poko Beauty storefront: a skincare and natural supplements site published live on Netlify as part of Saylani Mass IT coursework.",
+    problem: "",
+    solution: "",
+    features: [],
+    challenges: [],
+    tech: [],
+    images: ["/projects/saylani-assignment-three.jpg"],
+    liveUrl: "https://saylani-assignment-three.netlify.app/",
+    repoUrl: null,
+    status: "completed",
+    size: "standard",
+    accent: "violet",
+  },
+  {
+    slug: "saylani-form",
+    name: "Saylani Form",
+    category: "Form Interface",
+    description:
+      "A responsive form interface built as part of the Saylani Mass IT front-end assignments.",
+    overview:
+      "Saylani Form is a live form interface on Netlify, built and deployed as part of the Saylani front-end coursework.",
+    problem: "",
+    solution: "",
+    features: [],
+    challenges: [],
+    tech: [],
+    images: ["/projects/saylani-form.jpg"],
+    liveUrl: "https://form-sayalnicom.netlify.app/",
     repoUrl: null,
     status: "completed",
     size: "standard",
     accent: "lime",
   },
   {
-    slug: "developer-portfolio",
-    name: "3D Developer Portfolio",
-    category: "Creative Development",
+    slug: "saylani-website",
+    name: "Saylani Website",
+    category: "Landing Page",
     description:
-      "An immersive interactive portfolio built with Next.js, Three.js, React Three Fiber and TypeScript — real-time WebGL around an editorial layout.",
+      "Positivus, a digital marketing agency landing page built for the Saylani website assignment.",
     overview:
-      "A personal portfolio that treats the browser as a rendering surface: a WebGL hero sculpture, a 3D technology constellation, an interactive geometry playground and a globe, all around an editorial layout built for large screens without abandoning small ones.",
-    problem:
-      "Most developer portfolios reduce a person to a stack list and a grid of screenshots, leaving no sense of how they think or what they care about.",
-    solution:
-      "One strong accent colour, hand-built 3D scenes that respond to the pointer, and motion that stays out of the content's way. Every canvas is code-split, capped in pixel ratio and optional for reduced-motion visitors.",
-    features: [
-      "Interactive Three.js hero sculpture with pointer parallax",
-      "3D technology constellation with hover details",
-      "Pinned, scroll-driven project showcase",
-      "Drag-to-orbit geometry playground with swappable materials",
-      "Case-study modals for every project",
-      "Contact form validated in the browser and on the server",
-      "Reduced-motion and keyboard paths across the whole site",
-    ],
-    challenges: [
-      "Keeping five WebGL contexts inside a frame budget by capping device pixel ratio and reducing geometry detail on small screens.",
-      "Choreographing a pinned GSAP sequence that still falls back to a plain vertical stack on touch devices and for reduced-motion visitors.",
-      "Making every scroll and pointer animation optional through a single reduced-motion path across CSS, GSAP and Framer Motion.",
-    ],
-    tech: [
-      "Next.js",
-      "TypeScript",
-      "Three.js",
-      "React Three Fiber",
-      "Tailwind CSS",
-      "GSAP",
-      "Framer Motion",
-    ],
-    images: ["/projects/portfolio.jpg"],
-    liveUrl: null,
+      "Saylani Website is the Positivus digital marketing agency page, published live on Netlify as a Saylani coursework build.",
+    problem: "",
+    solution: "",
+    features: [],
+    challenges: [],
+    tech: [],
+    images: ["/projects/saylani-24.jpg"],
+    liveUrl: "https://saylani-24.netlify.app/",
     repoUrl: null,
-    status: "in-progress",
+    status: "completed",
     size: "wide",
     accent: "violet",
   },
   {
-    slug: "future-projects",
-    name: "Future Projects",
-    category: "Experimental Development",
+    slug: "mehran-attire",
+    name: "Mehran Attire",
+    category: "Fashion Website",
     description:
-      "A reserved slot for the next experiments — new products, new stacks and new ideas, shown here honestly as upcoming rather than shipped.",
+      "A clothing brand website for Mehran Attire, built around a modern, editorial storefront.",
     overview:
-      "This slide is intentionally a placeholder. It reserves the fifth position in the showcase so the presentation grows with the portfolio instead of being rebuilt each time a project ships. Nothing on this slide is presented as a completed product.",
-    problem:
-      "A portfolio that only shows finished work stops describing what someone is currently exploring, and adding a new full-screen slide every time is unnecessary friction.",
-    solution:
-      "Keep one clearly-labelled experimental slot in the showcase. When the next build is ready, its features, stack and screenshots are added in one data file and the slot becomes a full case study.",
+      "Mehran Attire is a live clothing brand site on Netlify, presenting the label and its collection in an editorial layout.",
+    problem: "",
+    solution: "",
     features: [],
     challenges: [],
     tech: [],
-    images: [],
-    liveUrl: null,
+    images: ["/projects/mehran-attire.jpg"],
+    liveUrl: "https://mehranattire.netlify.app/",
     repoUrl: null,
-    status: "upcoming",
+    status: "completed",
+    size: "standard",
+    accent: "lime",
+  },
+  {
+    slug: "anti",
+    name: "Anti",
+    category: "Web Platform",
+    description:
+      "NEXORA, an AI-powered developer intelligence platform presented as a live product site.",
+    overview:
+      "Anti is the NEXORA developer-intelligence product site, deployed live on Vercel with a dark product-focused interface.",
+    problem: "",
+    solution: "",
+    features: [],
+    challenges: [],
+    tech: [],
+    images: ["/projects/anti.jpg"],
+    liveUrl: "https://anti1-six.vercel.app/",
+    repoUrl: null,
+    status: "completed",
+    size: "tall",
+    accent: "violet",
+  },
+  {
+    slug: "3d-highway-racing",
+    name: "3D Highway Racing",
+    category: "3D Web Game",
+    description:
+      "A 3D highway racing game that runs in the browser, published live on Vercel.",
+    overview:
+      "3D Highway Racing is a playable browser racing game deployed on Vercel, built around a real-time 3D highway scene.",
+    problem: "",
+    solution: "",
+    features: [],
+    challenges: [],
+    tech: [],
+    images: ["/projects/3d-highway-racing.jpg"],
+    liveUrl: "https://3dhighwayracing.vercel.app/",
+    repoUrl: null,
+    status: "completed",
+    size: "feature",
+    accent: "lime",
+  },
+  {
+    slug: "marvi-watches",
+    name: "Marvi Watches",
+    category: "Watch Store",
+    description:
+      "A premium luxury watch store named Marvi Watches, published live on Vercel.",
+    overview:
+      "Marvi Watches is a live luxury watch storefront on Vercel, built around product presentation and a premium retail feel.",
+    problem: "",
+    solution: "",
+    features: [],
+    challenges: [],
+    tech: [],
+    images: ["/projects/marvi-watches.jpg"],
+    liveUrl: "https://marviwatchespk.vercel.app/",
+    repoUrl: null,
+    status: "completed",
     size: "standard",
     accent: "violet",
-    pendingDetails:
-      "Upcoming, experimental slot: this project is not built yet, so no feature list or stack is claimed. Add the real details in data/projects.ts when it ships and it becomes a complete case study.",
+  },
+  {
+    slug: "birthday-surprise",
+    name: "Birthday Surprise",
+    category: "Interactive Page",
+    description:
+      "An interactive birthday surprise page with a personalised greeting, live on Vercel.",
+    overview:
+      "Birthday Surprise is a live interactive greeting page on Vercel, built to reveal a personalised birthday message.",
+    problem: "",
+    solution: "",
+    features: [],
+    challenges: [],
+    tech: [],
+    images: ["/projects/birthday-surprise.jpg"],
+    liveUrl: "https://birthdaysurprisepk.vercel.app/",
+    repoUrl: null,
+    status: "completed",
+    size: "standard",
+    accent: "lime",
+  },
+  {
+    slug: "tax-guide-pakistan",
+    name: "Tax Guide Pakistan",
+    category: "Tax Assistant",
+    description:
+      "TaxGuide Pakistan, an FBR-focused smart tax assistant published live on Vercel.",
+    overview:
+      "Tax Guide Pakistan is a live tax guidance site on Vercel, presented as an FBR smart assistant for Pakistani taxpayers.",
+    problem: "",
+    solution: "",
+    features: [],
+    challenges: [],
+    tech: [],
+    images: ["/projects/tax-guide-pakistan.jpg"],
+    liveUrl: "https://taxguidepakistan1.vercel.app/",
+    repoUrl: null,
+    status: "completed",
+    size: "wide",
+    accent: "violet",
   },
 ];
 
-export const projectSlugAliases: Record<string, string> = {
-  "tax-cover-slip": "tax-cover-slip-generator",
-  "3d-portfolio": "developer-portfolio",
-};
-
-export const projectPreferredPath: Record<string, string> = {
-  "tax-cover-slip-generator": "/projects/tax-cover-slip",
-  "developer-portfolio": "/projects/3d-portfolio",
-};
+/** Shared fallback copy for the case-study page. */
+export const undetailedProjectNote = NO_DETAILS;
 
 export function getProjectHref(slug: string): string {
-  return projectPreferredPath[slug] ?? `/projects/${slug}`;
+  return `/projects/${slug}`;
 }
 
 export function getProjectBySlug(slug: string): Project | undefined {
-  const canonical = projectSlugAliases[slug] ?? slug;
-  return projects.find((project) => project.slug === canonical);
+  return projects.find((project) => project.slug === slug);
 }

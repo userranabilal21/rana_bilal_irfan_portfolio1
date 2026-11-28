@@ -22,8 +22,6 @@ export const sectionIds = [
   "contact",
 ] as const;
 
-export const PRELOADER_KEY = "portfolio:preloaded";
-
 export const sceneFallback = {
   label: "Preparing 3D scene",
 } as const;

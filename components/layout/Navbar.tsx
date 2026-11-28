@@ -88,7 +88,7 @@ export function Navbar() {
             </span>
           </Link>
 
-          <div className="hidden items-center gap-0.5 rounded-full border border-white/8 bg-white/[0.03] p-1 lg:flex">
+          <div className="hidden items-center gap-0.5 rounded-full border border-white/8 bg-white/[0.03] p-1 xl:flex">
             {navLinks.map((link) => {
               const active = isActive(link.href);
               return (
@@ -97,7 +97,7 @@ export function Navbar() {
                   href={link.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "relative rounded-full px-2.5 py-1.5 text-[11.5px] whitespace-nowrap transition-colors duration-300",
+                    "relative rounded-full px-2 py-1.5 text-[11px] whitespace-nowrap transition-colors duration-300 2xl:px-2.5 2xl:text-[11.5px]",
                     active ? "text-ink" : "text-ash hover:text-bone",
                   )}
                 >
@@ -153,7 +153,7 @@ export function Navbar() {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? "Close menu" : "Open menu"}
-              className="grid size-9 place-items-center rounded-full border border-white/15 text-bone transition-colors hover:border-lime/50 lg:hidden"
+              className="grid size-9 place-items-center rounded-full border border-white/15 text-bone transition-colors hover:border-lime/50 xl:hidden"
             >
               {menuOpen ? (
                 <X className="size-4" strokeWidth={1.8} />
@@ -174,7 +174,7 @@ export function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-ink/97 px-6 pt-28 pb-10 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-ink/97 px-6 pt-28 pb-10 backdrop-blur-2xl xl:hidden"
           >
             <div className="grid-backdrop absolute inset-0 opacity-50" aria-hidden="true" />
 

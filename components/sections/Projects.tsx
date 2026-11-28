@@ -246,7 +246,7 @@ export function Projects() {
       <div
         ref={stageRef}
         data-project-stage
-        className="relative isolate w-full p-3 sm:p-4 lg:p-7"
+        className="relative isolate w-full p-3 sm:p-4 lg:p-6 xl:p-7"
       >
         <div className="relative flex h-full w-full flex-col justify-center overflow-hidden rounded-[1.4rem] border border-white/10 bg-ink-soft/25 lg:rounded-[1.8rem]">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
@@ -260,7 +260,7 @@ export function Projects() {
             <div
               className={cn(
                 shell,
-                "flex items-center justify-between pt-10 text-[10px] tracking-[0.26em] uppercase",
+                "flex items-center justify-between pt-9 text-[10px] tracking-[0.26em] uppercase xl:pt-10",
               )}
             >
               <div className="flex items-center gap-3 text-ash">
@@ -278,7 +278,7 @@ export function Projects() {
 
           <div className={cn(shell, "relative flex w-full flex-col lg:h-full lg:justify-center")}>
             {/* Mobile / tablet chrome */}
-            <div className="flex items-center justify-between pt-8 pb-2 text-[10px] tracking-[0.24em] uppercase lg:hidden">
+            <div className="flex items-center justify-between pt-7 pb-3 text-[10px] tracking-[0.24em] uppercase lg:hidden">
               <div className="flex items-center gap-3 text-ash">
                 <span className="text-lime">03</span>
                 <span className="h-px w-8 bg-white/20" aria-hidden="true" />

@@ -1,13 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/inter";
-import "@fontsource-variable/space-grotesk";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { CommandPalette } from "@/components/layout/CommandPalette";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { PageTransition } from "@/components/layout/PageTransition";
-import { Preloader } from "@/components/layout/Preloader";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
@@ -32,7 +29,7 @@ export const metadata: Metadata = {
     "TypeScript",
     "Three.js",
     "WebGL portfolio",
-    "FinScope",
+    "live web projects",
   ],
   authors: [{ name: personal.name }],
   creator: personal.name,
@@ -101,6 +98,24 @@ export default function RootLayout({
   return (
     <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
+        {/* The two variable faces carry the whole first screen. Preloading the
+            Latin subsets lets the hero paint in its final typeface immediately
+            instead of repainting when the CSS-discovered font arrives — that
+            swap was what kept LCP several seconds behind FCP on mobile. */}
+        <link
+          rel="preload"
+          href="/fonts/inter-var-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/space-grotesk-var-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           type="application/ld+json"
@@ -135,7 +150,6 @@ export default function RootLayout({
         <ThemeProvider>
           <SmoothScrollProvider>
             <MotionProvider>
-              <Preloader />
               <div className="grain" aria-hidden="true" />
               <Navbar />
               <CommandPalette />

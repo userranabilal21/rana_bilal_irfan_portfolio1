@@ -204,7 +204,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       <a
                         href={project.liveUrl}
                         target="_blank"
-                        rel="noreferrer noopener"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 text-[13px] text-bone transition-colors hover:text-lime"
                       >
                         <ArrowUpRight className="size-4" strokeWidth={1.7} />
@@ -219,7 +219,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       <a
                         href={project.repoUrl}
                         target="_blank"
-                        rel="noreferrer noopener"
+                        rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 text-[13px] text-bone transition-colors hover:text-lime"
                       >
                         <GithubIcon className="size-4" />

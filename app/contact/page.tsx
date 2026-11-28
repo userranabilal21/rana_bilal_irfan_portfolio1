@@ -5,7 +5,7 @@ import { Contact } from "@/components/sections/Contact";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Email, GitHub, X, Instagram, Facebook and the contact form — every route to reach Rana Bilal Irfan, with validated server-side handling.",
+    "Email, phone, GitHub, LinkedIn and the contact form — ways to reach Rana Bilal Irfan.",
   alternates: { canonical: "/contact" },
 };
 
@@ -13,7 +13,7 @@ export default function ContactPage() {
   return (
     <div className="pt-10 sm:pt-14">
       <Connect />
-      <Contact />
+      <Contact headingAs="h1" />
     </div>
   );
 }

@@ -1,5 +1,30 @@
 @import "tailwindcss";
 
+/* Latin subsets of the two variable faces, self-hosted so app/layout.tsx can
+   preload them with the document. Same files and family names as before, so
+   rendering is unchanged; the header preload only removes the late swap. */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/inter-var-latin.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Space Grotesk Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("/fonts/space-grotesk-var-latin.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @theme {
   --color-ink: #10110f;
   --color-ink-soft: #191b18;
@@ -556,6 +581,57 @@ html[data-theme="light"] .bg-\[\#0b0c0a\] {
 
 @media (prefers-reduced-motion: reduce) {
   .page-enter {
+    animation: none;
+  }
+}
+
+/* ---------- hero entrance (CSS-first, paints before hydration) ---------- */
+
+/* The hero is the LCP block. Its entrance runs from the first paint instead of
+   waiting for React to hydrate, so the name and headline are never gated on
+   JavaScript. Per-element delays are set inline as `animationDelay`. */
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise {
+    animation: none;
+  }
+}
+
+/* ---------- developer DNA ---------- */
+
+.dna-strand {
+  stroke-dasharray: 11 8;
+  animation: dna-flow 16s linear infinite;
+}
+
+.dna-strand-slow {
+  animation-duration: 22s;
+  animation-direction: reverse;
+}
+
+@keyframes dna-flow {
+  to {
+    stroke-dashoffset: -160;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dna-strand {
     animation: none;
   }
 }

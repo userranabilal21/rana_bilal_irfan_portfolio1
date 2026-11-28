@@ -366,7 +366,7 @@ const required = [
   "LANGUAGES",
   "83%",
   "Saylani",
-  "FinScope",
+  "Spice & Grill",
 ];
 const missing = required.filter((needle) => !text.includes(needle));
 

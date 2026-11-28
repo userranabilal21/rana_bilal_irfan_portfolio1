@@ -1,9 +1,9 @@
 "use client";
 
 import { Float, MeshDistortMaterial, OrbitControls } from "@react-three/drei";
-import { Canvas } from "@react-three/fiber";
 import { Suspense } from "react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { SceneCanvas } from "@/components/canvas/SceneCanvas";
 
 export type ExperimentShape = "knot" | "icosahedron" | "torus" | "octahedron";
 
@@ -30,8 +30,8 @@ export default function FloatingGeometry({ shape, color }: FloatingGeometryProps
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
 
   return (
-    <Canvas
-      dpr={[1, 2]}
+    <SceneCanvas
+      dpr={[1, mobile ? 1.5 : 2]}
       camera={{ position: [0, 0, 4.4], fov: 42 }}
       gl={{ antialias: true, alpha: true }}
     >
@@ -79,6 +79,6 @@ export default function FloatingGeometry({ shape, color }: FloatingGeometryProps
           rotateSpeed={mobile ? 0.5 : 0.7}
         />
       </Suspense>
-    </Canvas>
+    </SceneCanvas>
   );
 }

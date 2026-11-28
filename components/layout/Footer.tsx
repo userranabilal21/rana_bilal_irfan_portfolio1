@@ -33,16 +33,16 @@ export function Footer() {
             <div>
               <div className="flex items-center gap-3 text-[11px] tracking-[0.26em] text-ash uppercase">
                 <span className="h-px w-8 bg-lime" aria-hidden="true" />
-                Let&apos;s make something
+                Get in touch
               </div>
               <h2 className="mt-5 font-display text-[clamp(2.3rem,6vw,4.7rem)] leading-[0.94] font-bold tracking-[-0.045em] uppercase">
                 Let&apos;s make something{" "}
                 <span className="text-gradient">great together.</span>
               </h2>
               <p className="mt-6 max-w-md text-[13.5px] leading-relaxed text-ash">
-                Open to internships, freelance work and collaborations on
-                full-stack, AI and creative web projects. I reply to every
-                genuine message.
+                Open to internships, junior roles and freelance work on
+                responsive web applications. Based in Karachi and available to
+                work remotely.
               </p>
             </div>
 
@@ -104,9 +104,6 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
               <p className="text-[11.5px] text-ash">
                 © {year} {personal.name}. All Rights Reserved.
-              </p>
-              <p className="hidden text-[11px] text-ash/60 md:block">
-                Built with Next.js, Three.js &amp; Framer Motion
               </p>
               <button
                 type="button"

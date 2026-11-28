@@ -15,8 +15,8 @@ import {
   getProjectBySlug,
   getProjectHref,
   projects,
-  projectSlugAliases,
   statusLabel,
+  undetailedProjectNote,
 } from "@/data/projects";
 import { shell } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -25,10 +25,7 @@ type PageProps = { params: Promise<{ slug: string }> };
 
 /** Canonical slugs plus the short aliases, so both URLs resolve directly. */
 export function generateStaticParams() {
-  return [
-    ...projects.map((project) => ({ slug: project.slug })),
-    ...Object.keys(projectSlugAliases).map((slug) => ({ slug })),
-  ];
+  return projects.map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -140,7 +137,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             <a
               href={project.liveUrl}
               target="_blank"
-              rel="noreferrer noopener"
+              rel="noopener noreferrer"
               className="inline-flex h-11 items-center gap-2 rounded-full bg-lime px-5 text-[13px] font-medium text-ink transition-colors hover:bg-[#d4ff70]"
             >
               <Play className="size-3.5" strokeWidth={2} />
@@ -151,7 +148,7 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             <a
               href={project.repoUrl}
               target="_blank"
-              rel="noreferrer noopener"
+              rel="noopener noreferrer"
               className="inline-flex h-11 items-center gap-2 rounded-full border border-white/15 px-4 text-[13px] text-bone transition-colors hover:border-lime/40 hover:bg-white/[0.04]"
             >
               <GithubIcon className="size-4" />
@@ -194,16 +191,20 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             <p>{project.overview}</p>
           </Detail>
 
-          <Detail index="02" title="The problem">
-            <p>{project.problem}</p>
-          </Detail>
+          {project.problem ? (
+            <Detail index="02" title="The problem">
+              <p>{project.problem}</p>
+            </Detail>
+          ) : null}
 
-          <Detail index="03" title="The solution">
-            <p>{project.solution}</p>
-          </Detail>
+          {project.solution ? (
+            <Detail index="03" title="The solution">
+              <p>{project.solution}</p>
+            </Detail>
+          ) : null}
 
-          <Detail index="04" title="Main features">
-            {project.features.length > 0 ? (
+          {project.features.length > 0 ? (
+            <Detail index="04" title="Main features">
               <ul className="grid gap-2 sm:grid-cols-2">
                 {project.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2.5 text-[13px]">
@@ -215,16 +216,11 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                   </li>
                 ))}
               </ul>
-            ) : (
-              <p className="text-[13px] text-ash">
-                No feature list has been documented for this project yet. It is
-                left empty on purpose rather than guessed.
-              </p>
-            )}
-          </Detail>
+            </Detail>
+          ) : null}
 
-          <Detail index="05" title="Development challenges">
-            {project.challenges.length > 0 ? (
+          {project.challenges.length > 0 ? (
+            <Detail index="05" title="Development challenges">
               <ul className="space-y-3">
                 {project.challenges.map((challenge) => (
                   <li
@@ -236,12 +232,30 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                   </li>
                 ))}
               </ul>
-            ) : (
-              <p className="text-[13px] text-ash">
-                A challenge write-up has not been added for this project yet.
+            </Detail>
+          ) : null}
+
+          {!project.problem && !project.solution && project.features.length === 0 ? (
+            <div className="rounded-[1.4rem] border border-dashed border-white/15 p-5">
+              <p className="text-[10px] tracking-[0.2em] text-ash uppercase">
+                Case study
               </p>
-            )}
-          </Detail>
+              <p className="mt-2 text-[13px] leading-relaxed text-ash">
+                {undetailedProjectNote}
+              </p>
+              {project.liveUrl ? (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex h-10 items-center gap-2 rounded-full bg-lime px-4 text-[12.5px] font-medium text-ink transition-colors hover:bg-[#d4ff70]"
+                >
+                  Open the live site
+                  <ArrowUpRight className="size-3.5" strokeWidth={2} />
+                </a>
+              ) : null}
+            </div>
+          ) : null}
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-28 lg:self-start">

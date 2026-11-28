@@ -65,12 +65,12 @@ export const milestones: Milestone[] = [
     state: "completed",
   },
   {
-    id: "finscope",
+    id: "live-projects",
     phase: "Project",
-    title: "FinScope — financial intelligence platform",
+    title: "Twelve live websites and apps",
     description:
-      "Designed and built a personal finance and market intelligence platform: financial dashboards, market information, interactive charts, paper trading and market news in one workspace.",
-    tags: ["React", "TypeScript", "Express.js", "PostgreSQL"],
+      "Designed and shipped twelve responsive sites and apps — restaurant, retail, e-commerce, form, landing-page and game builds — each deployed and linked from this portfolio.",
+    tags: ["Responsive", "UI", "Deployment"],
     kind: "project",
     state: "completed",
   },
@@ -87,9 +87,9 @@ export const milestones: Milestone[] = [
   {
     id: "portfolio",
     phase: "Now",
-    title: "This portfolio and ConnectNova",
+    title: "This portfolio and live projects",
     description:
-      "Building an interactive 3D portfolio with Next.js, Three.js and TypeScript, and developing ConnectNova — a responsive digital platform concept whose feature set is still being defined. Learning Three.js, performance work and AI integration along the way.",
+      "Building and extending an interactive 3D portfolio with Next.js, Three.js and TypeScript while maintaining twelve live projects. Learning Three.js, performance work and AI integration along the way.",
     tags: ["Next.js", "Three.js", "TypeScript"],
     kind: "focus",
     state: "ongoing",
@@ -99,7 +99,7 @@ export const milestones: Milestone[] = [
     phase: "Next",
     title: "Stated goals",
     description:
-      "Goals, not achievements: a junior full-stack role or internship, deeper backend and database work, shipping ConnectNova, and contributing to open-source projects.",
+      "Goals, not achievements: a junior full-stack role or internship, deeper backend and database work, shipping more projects, and contributing to open-source projects.",
     tags: ["Internship", "Backend", "Open Source"],
     kind: "focus",
     state: "upcoming",

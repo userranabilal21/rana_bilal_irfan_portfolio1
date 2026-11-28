@@ -1,10 +1,11 @@
 "use client";
 
 import { Html } from "@react-three/drei";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useFrame } from "@react-three/fiber";
+import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { SceneCanvas } from "@/components/canvas/SceneCanvas";
 import {
   categoryAccent,
   categoryLabel,
@@ -176,8 +177,13 @@ export default function TechStackSpheres({
   const mobile = useMediaQuery("(max-width: 767px)");
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
 
+  // A pointer can leave the canvas by unmounting it (filter change, navigation).
+  useEffect(() => () => {
+    document.body.style.cursor = "";
+  }, []);
+
   return (
-    <Canvas
+    <SceneCanvas
       dpr={[1, mobile ? 1.4 : 1.8]}
       camera={{ position: [0, 0, 7.4], fov: 45 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
@@ -191,7 +197,7 @@ export default function TechStackSpheres({
         onHover={onHover}
         reduced={reduced}
       />
-    </Canvas>
+    </SceneCanvas>
   );
 }
 

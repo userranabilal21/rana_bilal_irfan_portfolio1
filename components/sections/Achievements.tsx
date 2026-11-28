@@ -9,9 +9,9 @@ import {
   Sparkles,
   type LucideIcon,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { Counter } from "@/components/ui/Counter";
+import { DeferredScene } from "@/components/ui/DeferredScene";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { accomplishments, achievementStats } from "@/data/achievements";
 import { shell, sectionPadding } from "@/lib/constants";
@@ -29,34 +29,14 @@ const icons: Record<string, LucideIcon> = {
   layers: Layers,
 };
 
-export function Achievements() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [showParticles, setShowParticles] = useState(false);
+type AchievementsProps = {
+  /** `h1` when this section is the page's primary title (see /achievements). */
+  headingAs?: "h1" | "h2";
+};
 
-  // The particle canvas mounts only once the section is close to the viewport,
-  // so the rest of the page is not paying for a WebGL context up front.
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || showParticles) return;
-    if (typeof IntersectionObserver === "undefined") return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setShowParticles(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "240px 0px" },
-    );
-
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, [showParticles]);
-
+export function Achievements({ headingAs = "h2" }: AchievementsProps) {
   return (
     <section
-      ref={sectionRef}
       id="achievements"
       className="relative scroll-mt-24 overflow-hidden border-t border-white/8 bg-ink-soft/30"
     >
@@ -64,12 +44,18 @@ export function Achievements() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_45%_at_85%_0%,rgba(167,139,250,0.08),transparent_70%)]"
       />
-      {showParticles ? (
-        <ParticleBackground className="pointer-events-none absolute inset-0 opacity-45" />
-      ) : null}
+      {/* Mounts only as the section approaches the viewport, so the page is not
+          paying for a WebGL context up front. */}
+      <DeferredScene
+        className="pointer-events-none absolute inset-0 opacity-45"
+        fallback={null}
+      >
+        <ParticleBackground />
+      </DeferredScene>
 
       <div className={cn(shell, sectionPadding, "relative")}>
         <SectionHeading
+          as={headingAs}
           index="08"
           eyebrow="Achievements"
           title={
@@ -78,13 +64,7 @@ export function Achievements() {
               <span className="text-gradient">marking down.</span>
             </>
           }
-          description="Completed work and the technical decisions behind it. Every number is counted from this site's own data, not estimated."
-          action={
-            <div className="flex items-center gap-2 rounded-full border border-lime/25 bg-lime/[0.06] px-3.5 py-2 text-[11px] text-lime">
-              <Sparkles className="size-3.5" strokeWidth={1.8} />
-              Verified in code
-            </div>
-          }
+          description="Live projects, training and the skills behind them."
         />
 
         <div className="mt-12 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">

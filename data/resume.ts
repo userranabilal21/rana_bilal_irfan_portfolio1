@@ -114,11 +114,11 @@ export const resume: ResumeData = {
   identity,
 
   summary:
-    "Junior full-stack developer and FSc Pre-Engineering student based in Karachi, building responsive web applications with React, Next.js and TypeScript on the frontend and Node.js, Express, MongoDB and PostgreSQL on the server. Completed full-stack development training at Saylani Mass IT and built FinScope, a personal finance and market intelligence platform, alongside a print-ready tax cover slip generator and this interactive 3D portfolio. Currently looking for internships and junior developer opportunities where I can keep learning in a real codebase.",
+    "Junior full-stack developer and FSc Pre-Engineering student based in Karachi, building responsive web applications with React, Next.js and TypeScript on the frontend and Node.js, Express, MongoDB and PostgreSQL on the server. Completed full-stack development training at Saylani Mass IT and has published twelve live front-end projects across Netlify and Vercel, alongside this interactive 3D portfolio. Currently looking for internships and junior developer opportunities where I can keep learning in a real codebase.",
 
   highlights: [
     "Full-stack development training completed at Saylani Mass IT.",
-    "Built and documented four personal projects, from a financial platform to print-ready business tooling.",
+    "Built and shipped twelve live front-end projects, from restaurant and retail sites to a 3D browser game.",
     "Comfortable across the stack: typed React interfaces, Express APIs and relational or document databases.",
     "Based in Karachi, Pakistan — open to remote internships and junior roles.",
   ],
@@ -177,6 +177,7 @@ export const resume: ResumeData = {
 
   projects: projects
     .filter((project) => project.status !== "upcoming")
+    .slice(0, 6)
     .map((project) => ({
       name: project.name,
       status: statusLabel[project.status],

@@ -81,6 +81,7 @@ export const hasPendingChannels = pendingChannels.length > 0;
  * footer always point at a route that exists instead of an in-page anchor.
  */
 export const navLinks = [
+  { label: "Home", href: "/", id: "home" },
   { label: "About", href: "/about", id: "about" },
   { label: "Skills", href: "/skills", id: "skills" },
   { label: "Projects", href: "/projects", id: "projects" },
@@ -95,5 +96,6 @@ export const navLinks = [
 /** Secondary links: pages that exist but would crowd the primary navbar. */
 export const utilityLinks = [
   { label: "Resume", href: "/resume" },
+  { label: "Experiences", href: "/experiences" },
   { label: "Terminal", href: "/about#terminal" },
 ] as const;

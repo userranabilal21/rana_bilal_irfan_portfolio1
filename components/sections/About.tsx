@@ -23,13 +23,20 @@ const pillarIcons: Record<string, LucideIcon> = {
   compass: Compass,
 };
 
-export function About({ preview = false }: { preview?: boolean }) {
+type AboutProps = {
+  preview?: boolean;
+  /** `h1` when this section is the page's primary title (see /about). */
+  headingAs?: "h1" | "h2";
+};
+
+export function About({ preview = false, headingAs = "h2" }: AboutProps) {
   return (
     <section
       id="about"
       className={cn(shell, sectionPadding, "relative scroll-mt-24")}
     >
       <SectionHeading
+        as={headingAs}
         index="01"
         eyebrow={personal.about.eyebrow}
         title={

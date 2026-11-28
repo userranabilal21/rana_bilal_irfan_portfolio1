@@ -36,7 +36,7 @@ export const personal = {
     titles: profile.titles,
     headline: {
       lead: "Building Digital Experiences",
-      accent: "& Scalable Systems.",
+      accent: "That Work Everywhere.",
     },
     supporting: profile.shortIntro,
     primaryCta: { label: "View my projects", href: "#projects" },
@@ -47,12 +47,12 @@ export const personal = {
     eyebrow: "About",
     statement: {
       before: "A student developer with",
-      accent: "product taste",
-      after: "and a builder's mindset.",
+      accent: "an eye for detail",
+      after: "and a habit of shipping.",
     },
     biography: [
-      "I'm Rana Muhammad Bilal Irfan, a junior full-stack developer in Karachi and a first-year FSc Pre-Engineering student. I build responsive web applications across the stack: typed React and Next.js interfaces, Node and Express APIs, and MongoDB or PostgreSQL behind them.",
-      "I completed full-stack training at Saylani Mass IT in 2025 (certificate pending) and learn mostly by shipping — FinScope, a print-ready tax tool, ConnectNova and this portfolio. I'm looking for an internship or junior role where I can keep growing inside a real codebase.",
+      "I'm Rana Bilal Irfan, a junior full-stack developer in Karachi and a first-year FSc Pre-Engineering student. I build responsive web applications across the stack: typed React and Next.js interfaces, Node and Express APIs, and MongoDB or PostgreSQL behind them.",
+      "I completed full-stack training at Saylani Mass IT in 2025 (certificate pending) and learn mostly by shipping: twelve live sites and apps across Netlify and Vercel, plus this portfolio. I'm looking for an internship or junior role where I can keep growing inside a real codebase.",
     ],
     philosophy:
       "Build the smallest honest version first, keep it typed and readable, then add depth with intent. If a detail does not help someone understand or act, it does not ship.",
@@ -111,9 +111,9 @@ export const personal = {
     ],
     currently: {
       label: "Currently",
-      title: "Studying FSc and building ConnectNova",
+      title: "Studying FSc and shipping live projects",
       description:
-        "First year of FSc Pre-Engineering, building ConnectNova and refining this portfolio — and looking for an internship or junior developer role.",
+        "First year of FSc Pre-Engineering, maintaining twelve live projects, refining this portfolio and looking for an internship or junior developer role.",
     },
     next: {
       label: "Next",
@@ -125,11 +125,10 @@ export const personal = {
 
   contact: {
     eyebrow: "Contact",
-    headline: "Have an idea? Let's build something worth shipping.",
+    headline: "Have an idea? Let's build something that works.",
     supporting:
       "Open to internships, junior roles and freelance work on responsive, full-stack web applications. Tell me what you're building.",
-    note:
-      "Your details are only used to reply. Messages are validated in the browser and again on the server; if email delivery is not configured, the form says so instead of pretending it sent.",
+    note: "Your details are only used to reply to your message.",
   },
 
   seo: {

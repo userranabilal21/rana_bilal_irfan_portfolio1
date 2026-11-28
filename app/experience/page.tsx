@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function ExperiencePage() {
   return (
     <div className="pt-10 sm:pt-14">
-      <Experience />
+      <Experience headingAs="h1" />
       <div className="mx-auto w-full max-w-[88rem] px-5 pb-16 sm:px-8 lg:px-12">
         <p className="flex items-start gap-2 text-[11.5px] leading-relaxed text-ash/70">
           <Info className="mt-0.5 size-3.5 shrink-0" strokeWidth={1.7} />

@@ -1,9 +1,10 @@
 "use client";
 
-import { Canvas, useFrame } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { SceneCanvas } from "@/components/canvas/SceneCanvas";
 
 function seededRandom(seed: number): () => number {
   let value = seed;
@@ -71,7 +72,7 @@ export default function ParticleBackground({ className }: ParticleBackgroundProp
 
   return (
     <div className={className} aria-hidden="true">
-      <Canvas
+      <SceneCanvas
         dpr={[1, 1.6]}
         camera={{ position: [0, 0, 7], fov: 55 }}
         gl={{ antialias: false, alpha: true }}
@@ -92,7 +93,7 @@ export default function ParticleBackground({ className }: ParticleBackgroundProp
           seed={29}
           speed={-0.014}
         />
-      </Canvas>
+      </SceneCanvas>
     </div>
   );
 }

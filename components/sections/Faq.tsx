@@ -15,9 +15,11 @@ type FaqProps = {
   limit?: number;
   /** Render the "View all questions" link. */
   showAllLink?: boolean;
+  /** `h1` when this section is the page's primary title (see /faq). */
+  headingAs?: "h1" | "h2";
 };
 
-export function Faq({ limit, showAllLink = false }: FaqProps) {
+export function Faq({ limit, showAllLink = false, headingAs = "h2" }: FaqProps) {
   const reduced = useReducedMotion();
   const items = typeof limit === "number" ? faqs.slice(0, limit) : faqs;
   const [open, setOpen] = useState<string | null>(items[0]?.id ?? null);
@@ -34,15 +36,16 @@ export function Faq({ limit, showAllLink = false }: FaqProps) {
 
       <div className={cn(shell, sectionPadding, "relative")}>
         <SectionHeading
+          as={headingAs}
           index="11"
           eyebrow="FAQ"
           title={
             <>
-              Questions, answered{" "}
-              <span className="text-gradient">honestly.</span>
+              Questions, {" "}
+              <span className="text-gradient">answered.</span>
             </>
           }
-          description="Straight answers about my background, stack and the projects on this site."
+          description="Answers about my background, skills, projects and how to get in touch."
           action={
             showAllLink ? (
               <Link

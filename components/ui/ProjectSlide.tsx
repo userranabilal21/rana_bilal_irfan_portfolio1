@@ -96,11 +96,11 @@ export function ProjectSlide({
       inert={interactive ? undefined : true}
       aria-label={`${project.name} — project ${number} of ${count}`}
       className={cn(
-        "relative flex w-full flex-col justify-center py-14 sm:py-16",
+        "relative flex w-full flex-col justify-center py-12 sm:py-14",
         "min-h-[100svh] lg:min-h-0 lg:py-0",
       )}
     >
-      <div className="grid w-full items-center gap-9 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 xl:gap-20">
+      <div className="grid w-full items-center gap-8 sm:gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 xl:gap-16">
         {/* ---------- left: the story ---------- */}
         <div className="relative">
           <span
@@ -139,20 +139,20 @@ export function ProjectSlide({
 
           <h2
             data-slide-item
-            className="mt-5 max-w-[18ch] text-[clamp(2.3rem,5.2vw,4.5rem)] leading-[0.92] tracking-[-0.045em]"
+            className="mt-4 max-w-[18ch] text-[clamp(2.3rem,5.2vw,4.5rem)] leading-[0.92] tracking-[-0.045em]"
           >
             {project.name}
           </h2>
 
           <p
             data-slide-item
-            className="mt-5 max-w-xl text-[14.5px] leading-relaxed text-bone/70 sm:text-[15.5px]"
+            className="mt-4 max-w-xl text-[14.5px] leading-relaxed text-bone/70 sm:text-[15.5px]"
           >
             {project.description}
           </p>
 
           {project.tech.length > 0 ? (
-            <ul data-slide-item className="mt-6 flex flex-wrap gap-1.5">
+            <ul data-slide-item className="mt-5 flex flex-wrap gap-1.5">
               {project.tech.map((tech) => (
                 <li
                   key={tech}
@@ -162,16 +162,9 @@ export function ProjectSlide({
                 </li>
               ))}
             </ul>
-          ) : (
-            <p
-              data-slide-item
-              className="mt-6 inline-flex items-center gap-2 rounded-full border border-dashed border-white/15 px-3 py-1.5 text-[11px] text-ash"
-            >
-              Stack to be confirmed — not guessed
-            </p>
-          )}
+          ) : null}
 
-          <div data-slide-item className="mt-8 flex flex-wrap items-center gap-2.5">
+          <div data-slide-item className="mt-7 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => onOpen(project)}
@@ -196,7 +189,7 @@ export function ProjectSlide({
               <a
                 href={project.liveUrl}
                 target="_blank"
-                rel="noreferrer noopener"
+                rel="noopener noreferrer"
                 className="inline-flex h-11 items-center gap-2 rounded-full border border-white/15 px-4 text-[13px] text-bone transition-colors duration-300 hover:border-lime/40 hover:bg-white/[0.04]"
               >
                 <Play className="size-3.5" strokeWidth={1.8} />
@@ -208,7 +201,7 @@ export function ProjectSlide({
               <a
                 href={project.repoUrl}
                 target="_blank"
-                rel="noreferrer noopener"
+                rel="noopener noreferrer"
                 className="inline-flex h-11 items-center gap-2 rounded-full border border-white/15 px-4 text-[13px] text-bone transition-colors duration-300 hover:border-lime/40 hover:bg-white/[0.04]"
               >
                 <GithubIcon className="size-4" />
