@@ -141,7 +141,27 @@ export function Hero() {
                 animate={{ y: "0%" }}
                 transition={{ duration: 1, delay: introDelay + 0.08, ease: EASE }}
               >
-                {personal.hero.name}
+                <span className="flex flex-wrap gap-x-[0.22em]">
+                  {personal.hero.name.split(" ").map((word, wordIndex) => (
+                    <span key={word + wordIndex} className="inline-flex whitespace-nowrap">
+                      {Array.from(word).map((letter, letterIndex) => (
+                        <motion.span
+                          key={wordIndex + "-" + letterIndex}
+                          initial={reduced ? false : { opacity: 0, y: 28, rotateX: -55, filter: "blur(7px)" }}
+                          animate={{ opacity: 1, y: 0, rotateX: 0, filter: "blur(0px)" }}
+                          transition={{
+                            duration: 0.55,
+                            delay: introDelay + 0.08 + wordIndex * 0.12 + letterIndex * 0.025,
+                            ease: EASE,
+                          }}
+                          className="inline-block"
+                        >
+                          {letter}
+                        </motion.span>
+                      ))}
+                    </span>
+                  ))}
+                </span>
               </motion.span>
             </span>
           </h1>
